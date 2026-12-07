@@ -124,7 +124,7 @@ the end of the line above it, but it cannot detect a silently dropped sentence.
 | redact | 가리다 | 秘匿 |
 | mask (pixels) | 마스킹 | マスキング |
 | session | 세션 | セッション |
-| judge | 저지 | ジャッジ |
+| judge | 판정 모델 | ジャッジ |
 | decision model, decision filter | 디시전 모델, 디시전 필터 | デシジョンモデル |
 | coding agent | 코딩 에이전트 | コーディングエージェント |
 | skill | 스킬 | スキル |
