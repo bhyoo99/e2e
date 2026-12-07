@@ -68,7 +68,7 @@ export const setupPrompt = `이 프로젝트에 e2e 엔드투엔드 테스트를
   ```
   </CodeGroup>
 
-  **Web (Playwright)** 또는 **Mobile (iOS/Android)**를 고른 뒤, 구독,
+  **Web** 또는 **Mobile**을 고른 뒤, 구독,
   모델 프로바이더, 또는 AI 없는 테스트용 **Skip for now**를 고르세요.
   마법사가 설정과 예제 테스트를 쓰고, 의존성을 추가하며, 코딩 에이전트
   설정을 제안합니다. 기존 파일은 그대로 둡니다.
@@ -194,6 +194,8 @@ test('Settings opens', async ({ app, screen }) => {
   <ModelProvider show="env" />
 
   마법사는 Vercel AI Gateway, OpenRouter, OpenAI 호환 엔드포인트용 설정을
+  쓰고, `e2e` 0.27.0부터는
+  [Claude Code와 Codex](/subscriptions#use-your-coding-agent)용 설정도
   씁니다. 다른 프로바이더면 `e2e.config.ts`에서 모델 import와 `model` 값을
   바꾸고, `agents.default`에 `agent`를 쓰세요:
 
