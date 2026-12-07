@@ -60,15 +60,22 @@ the end of the line above it, but it cannot detect a silently dropped sentence.
   Avoid stiff 하십시오체 and literary endings.
 - Keep sentences short, as in the English pages. Split a long English
   sentence into two rather than chaining relative clauses.
-- Leave a half-width space between Korean and Latin words or inline code:
-  `e2e 설정`, `` `test()` 를 호출합니다 ``.
+- Leave a half-width space between a Latin word or inline code and the
+  Korean word that follows it: `e2e 설정`, `` `test()` 호출 ``.
+- Attach a Korean particle (은/는, 이/가, 을/를, 에, 에서, 으로, 와/과, 의, 도,
+  만, 입니다) directly to the Latin word, inline code, or link before it, with
+  no space: «e2e가», «`test()`를 호출합니다», «GitHub Actions에서». The one
+  exception is bold text whose closing `**` follows a code span or
+  punctuation: CommonMark does not close it when Hangul follows directly, so
+  keep one space (`` **`acquire`** 는 ``). Bold that closes after a letter
+  attaches the particle as usual («**Mobile**을»).
 - Keep product, package, and API names in English and Latin script: e2e,
   Playwright, `@e2e-dev/web`, MCP, CI, GitHub Actions. Keep literal CLI
   option labels such as **None** and **Skip for now** unchanged so readers
   can match them in the terminal.
 - Never inflect inline code or Latin-script names. When a sentence needs a
-  Korean particle, attach it after the Latin term with a space as needed
-  («GitHub Actions에서», «`e2e.config.ts` 파일에서»).
+  Korean particle, attach it directly after the Latin term, following the
+  particle rule above («GitHub Actions에서», «`e2e.config.ts` 파일에서»).
 - Headings and titles use sentence case for Latin words, like the English
   pages: only the first word and proper names start with a capital letter.
 - Do not use en dashes or em dashes. Use a colon, comma, parentheses, or a
@@ -106,7 +113,7 @@ the end of the line above it, but it cannot detect a silently dropped sentence.
 | assertion, check | 어설션, 확인 | アサーション |
 | target | 타깃 | ターゲット |
 | replay cache | 리플레이 캐시 | リプレイキャッシュ |
-| executor | 실행기 (executor) | エグゼキューター |
+| executor | 익스큐터 | エグゼキューター |
 | provider | 프로바이더 | プロバイダー |
 | hosted browser, hosted device | 호스팅 브라우저, 호스팅 디바이스 | ホスト型ブラウザ |
 | device | 디바이스 | デバイス |
@@ -117,7 +124,7 @@ the end of the line above it, but it cannot detect a silently dropped sentence.
 | redact | 가리다 | 秘匿 |
 | mask (pixels) | 마스킹 | マスキング |
 | session | 세션 | セッション |
-| judge | 판정 모델 (`judge`) | ジャッジ |
+| judge | 저지 | ジャッジ |
 | decision model, decision filter | 디시전 모델, 디시전 필터 | デシジョンモデル |
 | coding agent | 코딩 에이전트 | コーディングエージェント |
 | skill | 스킬 | スキル |
