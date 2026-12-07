@@ -1,25 +1,25 @@
 ---
 title: 핵심 개념
-description: "e2e의 세 가지 테스트 스텝(에이전트 목표, AI 어서션, 정확한 로케이터), 에이전트형·결정적 스텝을 언제 쓸지, 한 테스트에서 어떻게 섞는지 알아봅니다."
+description: "e2e의 세 가지 테스트 스텝(에이전트 목표, AI 어설션, 정확한 로케이터), 에이전트형·결정론적 스텝을 언제 쓸지, 한 테스트에서 어떻게 섞는지 알아봅니다."
 "og:image": "https://e2e.com/docs/images/og/core-concepts.png?v=e4829aef06"
 "twitter:image": "https://e2e.com/docs/images/og/core-concepts.png?v=e4829aef06"
 ---
 
 테스트는 세 종류의 스텝으로 구성되며, 얼마나 에이전트형으로 둘지는
-직접 고릅니다. 에이전트는 목표의 상호작용을 찾아내고 어서션을 판정하며,
+직접 고릅니다. 에이전트는 목표의 상호작용을 찾아내고 어설션을 판정하며,
 로케이터는 작성한 그대로 실행합니다.
 
 | 스텝 | API | 모델을 호출하나요? |
 | --- | --- | --- |
-| [목표](#goals) | `agent.act` | 예. [캐시](/cache)에서 리플레이되면 예외 |
-| [어서션](#assertions) | `agent.assert`, `agent.waitFor`, `agent.extract` | 예 |
+| [목표](#goals) | `agent.act` | 예. [캐시](/cache)에서 리플레이되면 아니요 |
+| [어설션](#assertions) | `agent.assert`, `agent.waitFor`, `agent.extract` | 예 |
 | [로케이터](#locators) | `screen`과 `expect` | 아니요 |
 
-테스트는 완전히 결정적일 수 있습니다. 로케이터만으로 작성하면 모델을
+테스트는 완전히 결정론적일 수 있습니다. 로케이터만으로 작성하면 모델을
 호출하지 않고 API 키도 필요 없습니다. 완전히 에이전트형일 수도 있고,
 둘을 섞을 수도 있습니다. 어느 쪽이든 시작해 한 스텝씩 바꿉니다.
 
-모델 호출이 없는 결정적 테스트:
+모델 호출이 없는 결정론적 테스트:
 
 ```ts title="tests/add-todo.e2e.ts"
 import { test, expect } from 'e2e';
@@ -55,7 +55,7 @@ describe('todos', () => {
 ```
 
 각 테스트는 하나의 동작을 확인합니다. 시작 상태를 만들고, 하나의 목표를
-향해 행동한 뒤, 결과를 어서션합니다. 모든 `agent`, `screen`,
+향해 행동한 뒤, 결과를 확인합니다. 모든 `agent`, `screen`,
 `expect.poll` 호출은 반드시 `await`하세요. 스텝이 아직 실행 중인데 테스트가
 끝나면 e2e는 그 테스트를 실패 처리합니다.
 
@@ -71,8 +71,8 @@ await agent.act('apply the discount code SUMMER');
 ```
 
 UI 변경 때문에 셀렉터를 자주 고쳐야 할 때, 또는 상호작용은 많지만 평범한
-영어로 설명하기 쉬운 플로우(양식 작성·제출 등)에 목표를 쓰세요. 버튼을
-옮기거나 양식을 다시 디자인해도 에이전트는 화면에 있는 것으로 의도를
+영어로 설명하기 쉬운 플로우(폼 작성·제출 등)에 목표를 쓰세요. 버튼을
+옮기거나 폼을 다시 디자인해도 에이전트는 화면에 있는 것으로 의도를
 이어 갑니다. 목표는 스테이징이나 프로덕션을 실제 데이터로 모니터링할 때도
 쓸 수 있고, 시드가 필요 없습니다. 모델이 화면을 보므로 테스트 계정을
 쓰세요. [보안](/security)을 참고하세요.
@@ -82,21 +82,21 @@ UI 변경 때문에 셀렉터를 자주 고쳐야 할 때, 또는 상호작용�
 맞지 않으면 에이전트가 [개입해 맞춥니다](/self-healing).
 
 검증할 동작당 호출 하나로 시작하고, 화면에 보이는 이름을 쓰세요. 다음
-스텝에 특정 상태가 필요하면
+스텝에 알려진 상태가 필요하면
 [플로우를 목표로 나누세요](/agent-steps#split-a-long-flow-into-goals).
 테스트 데이터는 `params`로 넘깁니다. [`Secret`](/authentication)은
 비밀번호를 모델에서 멀리 두고, [`unique()`](/cache#what-must-match)는
 실행마다 바뀌는 값도 리플레이되게 합니다.
 
-## 어서션
+## 어설션
 
-에이전트 어서션은 현재 화면만으로 판정합니다. 모델은 이전 스텝이나
+에이전트 어설션은 현재 화면만으로 판정합니다. 모델은 이전 스텝이나
 `agent.act` 요약을 보지 않습니다.
 
 - **`agent.assert`**는 지금 화면을 확인하고, 진술이 거짓이거나 증거가
   부족하면 실패합니다.
 - **`agent.waitFor`**는 조건이 참이 될 때까지 기다립니다.
-- **`agent.extract`**는 화면에서 Zod 객체 같은 스키마로 구조화 데이터를
+- **`agent.extract`**는 화면에서 Zod 객체 같은 스키마에 구조화 데이터를
   읽습니다.
 
 같은 요구를 여러 문구·레이아웃이 만족할 때 씁니다. 예를 들어 정확한
@@ -106,7 +106,7 @@ UI 변경 때문에 셀렉터를 자주 고쳐야 할 때, 또는 상호작용�
 await agent.assert('the error message explains that an email address is required');
 ```
 
-의미로 어서션하고, 정확한 문구가 중요하면 [로케이터](#locators)를
+의미로 확인하고, 정확한 문구가 중요하면 [로케이터](#locators)를
 쓰세요. 차트나 레이아웃에는 [`vision: true`](/reference/agent#vision)를
 넘깁니다. [에이전트 스텝 동작](/agent-steps)에서 모델이 보는 것과
 스텝 비용을 다룹니다.
@@ -128,7 +128,7 @@ await expect(screen.getByRole('status')).toHaveText('10% off');
 쓰세요.
 
 역할과 이름을 먼저, 라벨을 다음, 테스트 ID를 마지막에 조회해 사용자가
-알아보는 컨트롤을 가리키게 하세요. 한 요소에 대한 동작이나 어서션은
+알아보는 컨트롤을 가리키게 하세요. 한 요소에 대한 동작이나 어설션은
 로케이터가 여러 개와 맞으면 실패하므로 `.filter()`, `.first()`,
 `.nth()`로 좁히세요. `expect`는 통과하거나 타임아웃될 때까지 재시도합니다.
 [screen 레퍼런스](/reference/screen)와
@@ -137,7 +137,7 @@ await expect(screen.getByRole('status')).toHaveText('10% off');
 
 ## 함께 쓰기
 
-동작과 어서션은 따로 고릅니다. 바뀌는 UI는 에이전트가 찾고, 정확한 값은
+동작과 어설션은 따로 고릅니다. 바뀌는 UI는 에이전트가 찾고, 정확한 값은
 `expect`로 확인합니다.
 
 ```ts
@@ -145,7 +145,7 @@ await agent.act('apply the discount code SUMMER');
 await expect(screen.getByRole('status')).toHaveText('10% off');
 ```
 
-또는 양식 작성과 제출은 로케이터로 하고, 검증 메시지가 문제를 설명하는지는
+또는 폼 작성과 제출은 로케이터로 하고, 검증 메시지가 문제를 설명하는지는
 `agent.assert`로 확인합니다.
 
 - **목표는 작성한 내용에 맞춰 적응합니다.** 모호한 지시는 의도하지 않은
@@ -153,7 +153,7 @@ await expect(screen.getByRole('status')).toHaveText('10% off');
   로케이터로 하세요. `agent.act` 뒤의 `expect`는 잘못된 길로 통과한 목표를
   잡습니다.
 - **모델 호출은 지연·비용·가끔의 실수를 더합니다.** [리플레이 캐시](/cache)가
-  `agent.act`의 대부분을 없애고, 에이전트 어서션은 항상 라이브로 실행됩니다.
+  `agent.act`의 지연, 비용, 가끔의 실수를 대부분 없애고, 에이전트 어설션은 항상 라이브로 실행됩니다.
 
 ## 테스트 구성
 
@@ -178,7 +178,7 @@ await expect(screen.getByRole('status')).toHaveText('10% off');
   <Card title="에이전트 스텝 동작" icon="list-check" href="/agent-steps">
     판정, 종료 코드, 모델이 보는 것.
   </Card>
-  <Card title="자가 치유 테스트" icon="bandage" href="/self-healing">
+  <Card title="셀프 힐링 테스트" icon="bandage" href="/self-healing">
     기록된 플로우가 바뀔 때 에이전트가 어떻게 복구하는지 봅니다.
   </Card>
 </CardGroup>

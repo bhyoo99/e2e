@@ -76,112 +76,80 @@ the end of the line above it, but it cannot detect a silently dropped sentence.
   («10초에서 16초», «285ms에서 335ms»).
 - Use Korean quotation marks («…») in prose when quoting Korean text. Inline
   code and code blocks keep their own quotes.
-- Prefer established developer Korean where it is natural (*설정*, *실행*,
-  *설치*, *디버깅*, *스크린샷*). Keep framework terms that Korean developers
-  leave in English as transliterated loanwords (*에이전트*, *로케이터*,
-  *픽스처*, *타깃*, *러너*, *워커*).
-- Distinguish *goal* («목표») from *target* («타깃») consistently, since both
-  appear on the same pages.
+- Follow the same pattern as [`docs/ja/README.md`](../ja/README.md).
+  Framework nouns stay the loanword Korean developers already say, the way
+  Japanese keeps テストスイート, ランナー, ステップ, ターゲット,
+  プロバイダー, プルリクエスト, and リファレンス. Ordinary words stay
+  Korean (*설정*, *실행*, *설치*). Microsoft Terminology is only a
+  cross-check for those ordinary words. It is not the wording of this table.
+- Distinguish *goal* («목표», Japanese ゴール) from *target* («타깃»,
+  ターゲット). «골» is not used. *deterministic* is «결정론적»
+  (決定論的). *redact* is «가리다» and pixel *mask* is «마스킹», the same
+  split as Japanese 秘匿 and マスキング.
 - Translate prose in exported prompt strings (such as `setupPrompt` on
   `quickstart.mdx`), keeping commands, code, and URLs unchanged. Code inside
   fenced blocks stays unchanged, including comments and prompt strings.
-- Link to a reference page as «X 레퍼런스» in prose. The closing heading
-  «Next» is «다음».
+- Link to a reference page as «X 레퍼런스» in prose (Japanese
+  «X リファレンス»). The closing heading «Next» is «다음».
 
-| English | Korean |
-| --- | --- |
-| app, application | 앱, 애플리케이션 |
-| open source | 오픈소스 |
-| test, test suite | 테스트, 테스트 스위트 |
-| end-to-end test | 엔드투엔드 테스트 (E2E) |
-| agent, agentic | 에이전트, 에이전트형 |
-| agent step | 에이전트 스텝 |
-| agent turn | 에이전트 턴 |
-| deterministic | 결정적 |
-| engine | 엔진 |
-| runner | 러너 |
-| fixture | 픽스처 |
-| harness | 하네스 |
-| locator | 로케이터 |
-| matcher | 매처 |
-| step | 스텝 |
-| assertion, check | 어서션, 확인 |
-| statement (text of an assertion) | 진술 |
-| target | 타깃 |
-| goal | 목표 |
-| cache, replay cache | 캐시, 리플레이 캐시 |
-| strict cache mode | 엄격 캐시 모드 |
-| cache miss | 캐시 미스 |
-| hand-off (to the agent) | 에이전트에 넘기기 |
-| replay (verb) | 리플레이하다 |
-| executor | 실행기 (executor) |
-| provider | 프로바이더 |
-| hosted browser, hosted device | 호스팅 브라우저, 호스팅 디바이스 |
-| device | 디바이스 |
-| simulator, emulator | 시뮬레이터, 에뮬레이터 |
-| real device | 실기기 |
-| lease (a device) | 임대, 임대하다 |
-| launch arguments | 실행 인자 |
-| permissions | 권한 |
-| warm-up | 워밍업 |
-| daemon | 데몬 |
-| bundle, bundle ID | 번들, 번들 ID |
-| test ID | 테스트 ID |
-| tap, swipe | 탭, 스와이프 |
-| keychain | keychain |
-| deep link | 딥 링크 |
-| worker | 워커 |
-| retry | 재시도 |
-| flaky test | 불안정한 테스트 (flaky) |
-| attempt | 시도 |
-| run (noun) | 실행 |
-| trace, trace page | 트레이스, 트레이스 페이지 |
-| artifact | 아티팩트 |
-| report, reporter | 리포트, 리포터 |
-| credentials | 자격 증명 |
-| secret | 시크릿 |
-| redact | 마스킹하다 |
-| session | 세션 |
-| judge | 판정 모델 (`judge`) |
-| verdict | 판정 |
-| decision model | 의사결정 모델 |
-| coding agent | 코딩 에이전트 |
-| skill, e2e skill | 스킬, e2e 스킬 |
-| plugin | 플러그인 |
-| prompt | 프롬프트 |
-| wizard | 마법사 |
-| bug bash | bug bash |
-| visual testing | 비주얼 테스트 |
-| self-healing tests | 자가 치유 테스트 |
-| user flow | 사용자 플로우 |
-| flow | 플로우 |
-| pull request | 풀 리퀘스트 |
-| commit (verb) | 커밋하다 |
-| mock | 목, 모킹하다 |
-| config, configuration | 설정, 구성 |
-| flag (CLI) | 플래그 |
-| MCP server | MCP 서버 |
-| debugging | 디버깅 |
-| screenshot | 스크린샷 |
-| snapshot | 스냅샷 |
-| semantic tree | 시맨틱 트리 |
-| viewport | 뷰포트 |
-| headed, headless | headed 모드, headless 모드 |
-| hydration | 하이드레이션 |
-| origin | origin |
-| build, debug build, release build | 빌드, 디버그 빌드, 릴리스 빌드 |
-| deploy, deployment | 배포 |
-| staging, production | 스테이징, 프로덕션 |
-| preview (deployment) | 프리뷰 배포 |
-| timeout | 타임아웃 |
-| CI job, workflow | CI 잡, 워크플로 |
-| shard, sharding | 샤드, 샤딩 |
-| required check | 필수 검사 |
-| merge queue | 머지 큐 |
-| affected tests | 영향받는 테스트 |
-| exit code | 종료 코드 |
-| subscription | 구독 |
-| sign in | 로그인 |
-| dev server | 개발 서버 |
-| reference (docs) | 레퍼런스 (탭, 카드); X 레퍼런스 (본문) |
-| Next (closing heading) | 다음 |
+| English | Korean | Japanese |
+| --- | --- | --- |
+| test, test suite | 테스트, 테스트 스위트 | テスト, テストスイート |
+| agent, agentic | 에이전트, 에이전트형 | エージェント, エージェント型 |
+| deterministic | 결정론적 | 決定論的 |
+| engine | 엔진 | エンジン |
+| runner | 러너 | ランナー |
+| fixture | 픽스처 | フィクスチャ |
+| locator | 로케이터 | ロケーター |
+| step | 스텝 | ステップ |
+| goal | 목표 | ゴール |
+| assertion, check | 어설션, 확인 | アサーション |
+| target | 타깃 | ターゲット |
+| replay cache | 리플레이 캐시 | リプレイキャッシュ |
+| executor | 실행기 (executor) | エグゼキューター |
+| provider | 프로바이더 | プロバイダー |
+| hosted browser, hosted device | 호스팅 브라우저, 호스팅 디바이스 | ホスト型ブラウザ |
+| device | 디바이스 | デバイス |
+| worker | 워커 | ワーカー |
+| retry | 재시도 | リトライ |
+| report, reporter | 리포트, 리포터 | レポート, レポーター |
+| secret | 시크릿 | シークレット |
+| redact | 가리다 | 秘匿 |
+| mask (pixels) | 마스킹 | マスキング |
+| session | 세션 | セッション |
+| judge | 판정 모델 (`judge`) | ジャッジ |
+| decision model, decision filter | 디시전 모델, 디시전 필터 | デシジョンモデル |
+| coding agent | 코딩 에이전트 | コーディングエージェント |
+| skill | 스킬 | スキル |
+| pull request | 풀 리퀘스트 | プルリクエスト |
+| config, configuration | 설정, 구성 | 設定 |
+| screenshot | 스크린샷 | スクリーンショット |
+| semantic tree | 시맨틱 트리 | セマンティックツリー |
+| trace, trace page | 트레이스, 트레이스 페이지 | トレース |
+| reference (docs) | 레퍼런스 | リファレンス |
+| timeout | 타임아웃 | タイムアウト |
+| daemon | 데몬 | デーモン |
+| plugin | 플러그인 | プラグイン |
+| preview | 프리뷰 | プレビュー |
+| CI job | CI 잡 | ジョブ |
+| continuous integration | 지속적 통합 | 継続的インテグレーション |
+| fall back | 폴백하다 | フォールバック |
+| origin | 오리진 | オリジン |
+| form | 폼 | フォーム |
+| self-healing | 셀프 힐링 | セルフヒーリング |
+| bug bash | 버그 배시 | バグバッシュ |
+| required check | 필수 체크 | チェック |
+| checkout | 체크아웃 | チェックアウト |
+| quickstart | 퀵스타트 | クイックスタート |
+| open source | 오픈소스 | オープンソース |
+| end-to-end test | 엔드투엔드 테스트 | エンドツーエンドテスト |
+| subscription | 구독 | サブスクリプション |
+| simulator, emulator | 시뮬레이터, 에뮬레이터 | シミュレーター, エミュレーター |
+| real device | 실기기 | 実機 |
+| launch arguments | 실행 인자 | 起動引数 |
+| deep link | 딥 링크 | ディープリンク |
+| shard, sharding | 샤드, 샤딩 | シャーディング |
+| flaky test | 불안정한 테스트 (flaky) | |
+| merge request | 머지 리퀘스트 | マージリクエスト |
+| harness | 하네스 | |
+| Next (closing heading) | 다음 | 次 |

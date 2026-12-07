@@ -40,7 +40,7 @@ e2e는 Node 24.8+ (Node 22에서는 22.22.3+)를 실행하는 어떤 CI 프로�
 
 다른 CI 서비스라면 [GitHub Actions](/ci/github-actions) 워크플로를
 복사하세요. 호스팅 서비스에서 브라우저나 디바이스를 임대하려면
-[Integrations](/integrations)를 보세요.
+[통합](/integrations)을 보세요.
 
 ## 리포트 업로드
 
@@ -59,16 +59,16 @@ CI 프로바이더의 테스트 리포트 뷰를 `.e2e/junit.xml`에 연결하�
 ## 모델 자격 증명
 
 프로바이더가 기대하는 API 키를 전달하세요. 예: `AI_GATEWAY_API_KEY`
-([Models](/models) 참고). 로케이터만 쓰는 스위트는 모델 키가 필요 없습니다.
+([모델](/models) 참고). 로케이터만 쓰는 스위트는 모델 키가 필요 없습니다.
 
 <Warning>
 API 키가 있는 잡은 테스트 코드, 설정, 의존성에 키를 노출합니다. 신뢰하는
 브랜치에만 시크릿을 주세요. 신뢰하지 않는 풀 리퀘스트 코드는 시크릿과
-쓰기 토큰 없이 실행하세요. [Security](/security)를 보세요.
+쓰기 토큰 없이 실행하세요. [보안](/security)을 보세요.
 </Warning>
 
 키는 CI 시크릿에 저장하고, 프로바이더가 지원하면 사용 한도를 설정하세요.
-GitHub Actions는 fork 풀 리퀘스트에서 시크릿을 자동으로 숨깁니다.
+GitHub Actions는 fork 풀 리퀘스트에 시크릿을 넘기지 않습니다.
 
 ## CI가 바꾸는 것
 
@@ -78,7 +78,7 @@ GitHub Actions는 fork 풀 리퀘스트에서 시크릿을 자동으로 숨깁�
 기본값으로 e2e는 워커 하나, 실패한 테스트 한 번 재시도, 캐시는 읽기만 하고
 쓰지 않습니다. CI는 포커스된 테스트(`.only`)도 거부하고
 `command.reuseExisting`도 무시합니다. 자세한 내용은
-[CI defaults](/reference/config#ci)를 보세요.
+[CI 기본값](/reference/config#ci)을 보세요.
 
 워커와 재시도 기본값을 바꾸려면 플래그를 쓰세요:
 
@@ -96,7 +96,7 @@ bunx e2e run --workers 4 --retries 0
 ```
 </CodeGroup>
 
-CI에서 [telemetry](/telemetry#in-ci)를 보내지 않으려면 잡의 `env`에
+CI에서 [텔레메트리](/telemetry#in-ci)를 보내지 않으려면 잡의 `env`에
 `E2E_TELEMETRY_DISABLED: '1'`을 추가하세요.
 
 ## 모바일 잡
@@ -152,7 +152,7 @@ bunx e2e run --target android --reporter list,junit
 
 이 명령은 `ios`와 `android`라는 두 타깃을 가정합니다. 각각 앱의
 `bundleId`를 가진 `mobile()` 엔진입니다.
-[Point at your app](/mobile#point-at-your-app)를 보세요. 스위트가 빌드를
+[앱을 가리키기](/mobile#point-at-your-app)를 보세요. 스위트가 빌드를
 설치하게 하려면 `app.appPath`를 설정하고 `device.installApp()`를 호출하세요.
 
 서비스마다 이 규칙이 적용됩니다:
@@ -165,7 +165,7 @@ bunx e2e run --target android --reporter list,junit
   없습니다. 별도 스텝이면 부팅 실패와 테스트 실패도 구분됩니다.
 - **iOS 런타임을 고정하세요.** 이름(`iPhone 17`)으로 고른 시뮬레이터는
   이미지의 기본 iOS로 돌고, 접근성 트리는 iOS 릴리스마다 달라집니다. 러너
-  이미지 업데이트만으로도 코드 변경 없이 로케이터 어서션이 실패할 수
+  이미지 업데이트만으로도 코드 변경 없이 로케이터 어설션이 실패할 수
   있습니다. 예제는 지정한 런타임에 시뮬레이터를 만들고 UDID로 부팅합니다.
   `iOS-26-5`를 이미지가 가진 런타임으로 바꾸세요
   (`xcrun simctl list runtimes`).
@@ -174,22 +174,22 @@ bunx e2e run --target android --reporter list,junit
   `~/.agent-device` 전체를 캐시하지 마세요. 나머지는 마지막 데몬 상태이고,
   복원된 복사본이 다음 실행을 `Failed to communicate with daemon`으로 막을
   수 있습니다.
-- **로컬 녹화를 리플레이하세요.** 리플레이 캐시 키는 디바이스가 아니라
-  앱을 담으므로, 시뮬레이터에서 녹화한 스텝이 CI 시뮬레이터에서도
-  리플레이됩니다. [Commit the replay cache](/cache#commit-the-replay-cache).
+- **로컬 기록을 리플레이하세요.** 리플레이 캐시 키는 디바이스가 아니라
+  앱을 담으므로, 시뮬레이터에서 기록한 스텝이 CI 시뮬레이터에서도
+  리플레이됩니다. [리플레이 캐시 커밋](/cache#commit-the-replay-cache).
 
 ## 풀 리퀘스트 게이트
 
 0이 아닌 종료는 실패한 에이전트 스텝을 포함해 잡을 실패시킵니다. 실패 시
-머지를 막으려면 e2e 잡을 필수 검사로 두세요. 리포트 파일의 실패 테스트
+머지를 막으려면 e2e 잡을 필수 체크로 두세요. 리포트 파일의 실패 테스트
 수만 세면 실행 수준 오류를 놓칩니다. 종료 코드는
-[Errors](/reference/errors#exit-codes)를 보세요.
+[오류](/reference/errors#exit-codes)를 보세요.
 
-PR 검사를 빠르고 예측 가능하게 유지하려면:
+PR 체크를 빠르고 예측 가능하게 유지하려면:
 
 - 각 `agent.act`에 하나의 [목표](/core-concepts#goals)로 가는 스텝을 주고,
-  로케이터 어서션이나 `agent.assert`를 이으세요.
-- [Commit the replay cache](/cache#commit-the-replay-cache)로 녹화된
+  로케이터 어설션이나 `agent.assert`를 이으세요.
+- [리플레이 캐시 커밋](/cache#commit-the-replay-cache)으로 기록된
   `agent.act` 스텝이 모델 호출 없이 리플레이되게 하세요. (캐시 미스,
   에이전트에 넘기기, 에이전트 판정은 여전히 모델을 호출합니다.)
 - 불안정한 테스트를 지켜보세요. e2e는 재시도에서만 통과하는 테스트를
@@ -201,10 +201,10 @@ PR 검사를 빠르고 예측 가능하게 유지하려면:
 
 ## 영향받는 테스트만 실행
 
-풀 리퀘스트에서 `--changed-since`를 넘기면 [test filter](/filters)가
+풀 리퀘스트에서 `--changed-since`를 넘기면 [테스트 필터](/filters)가
 diff에 영향받을 가능성이 낮은 테스트를 건너뛰고, 위험이 큰 파일부터
 실행합니다. 플래그가 없으면(`main` 등) 전체 스위트가 돕니다.
-[Add the decision filter](/filters#add-the-decision-filter)를 보세요.
+[디시전 필터 추가](/filters#add-the-decision-filter)를 보세요.
 
 ## timings 기록 캐시
 
@@ -214,7 +214,7 @@ diff에 영향받을 가능성이 낮은 테스트를 건너뛰고, 위험이 �
 복원하세요. 예시는
 [GitHub Actions](/ci/github-actions#cache-the-timings-history)를 보세요.
 
-- 순수 조언용입니다. 파일이 없거나 잘못되어도 테스트 결과에는 영향이
+- 참고용일 뿐입니다. 파일이 없거나 잘못되어도 테스트 결과에는 영향이
   없습니다.
 - 부분 실행(`--grep`, `--last-failed`)은 전체를 돌리지 않은 파일의
   timings를 덮어쓰지 않습니다.
@@ -226,9 +226,9 @@ diff에 영향받을 가능성이 낮은 테스트를 건너뛰고, 위험이 �
 ## 샤딩
 
 `--shard <index/total>`로 스위트를 병렬 CI 잡에 나눕니다. 모든 머신이
-스위트를 결정적으로 자릅니다. 샤드에 테스트가 0개일 수 있으면(예: 매트릭스가
+스위트를 결정론적으로 자릅니다. 샤드에 테스트가 0개일 수 있으면(예: 매트릭스가
 스위트보다 넓은 경우) `--pass-with-no-tests`를 추가하세요. 자르기 세부
-사항은 [CLI reference](/reference/cli#flags)를 보세요.
+사항은 [CLI 레퍼런스](/reference/cli#flags)를 보세요.
 
 GitHub Actions에서는 매트릭스가 샤드마다 잡을 하나 실행합니다:
 

@@ -17,8 +17,8 @@ import { Video } from '../snippets/video.jsx';
 ## 설정하기
 
 Xcode와 iOS 시뮬레이터 런타임을 설치하거나, Android SDK와 에뮬레이터를
-준비하세요. 그런 다음 [빠른 시작](/quickstart)을 따라 **Mobile
-(iOS/Android)** 을 고르세요. 마법사는 macOS에서는 iOS, 그 외에서는
+준비하세요. 그런 다음 [퀵스타트](/quickstart)를 따라 **Mobile
+(iOS/Android)** 를 고르세요. 마법사는 macOS에서는 iOS, 그 외에서는
 Android를 선택하고, Settings 앱을 타깃으로 워커 하나에서 돌리므로 앱을
 가리키기 전에 테스트가 한 번 실행됩니다. 디바이스 부팅은 테스트 타이밍이
 시작되기 전에 일어나며 `launchTimeout` 에 포함되지 않습니다. 완성된 설정은
@@ -104,7 +104,7 @@ app: {
 - 실행 전 워밍업은 둘 다 넘기지 않으므로, 각 테스트는 `app.open()` 으로
   시작하세요.
 - 빌드 모드를 고르는 인자는 앱 자체를 바꿉니다. 모드마다
-  `app.identity` 를 따로 두어 녹화가 섞이지 않게 하세요.
+  `app.identity` 를 따로 두어 기록이 섞이지 않게 하세요.
 
 한 테스트만 자체 값으로 실행하려면 `device.openApp` 을 쓰세요. 넘긴 각
 옵션은 타깃의 해당 값 전체를 바꿉니다. `permissions: { camera: 'deny' }`
@@ -218,7 +218,7 @@ resource id를 읽습니다. UI 프레임워크마다 설정 방식이 다릅니
 | Compose Multiplatform | `Modifier.testTag()` | [with-kotlin-multiplatform](https://github.com/e2e-inc/e2e/tree/main/examples/with-kotlin-multiplatform) |
 | Flutter | `Semantics(identifier:)` | [with-flutter](https://github.com/e2e-inc/e2e/tree/main/examples/with-flutter) |
 | .NET MAUI | `AutomationId` | [with-maui](https://github.com/e2e-inc/e2e/tree/main/examples/with-maui) |
-| NativeScript | `testID` | [Norrix guide](https://docs.norrix.net/guides/e2e-testing/#3-write-a-first-test) |
+| NativeScript | `testID` | [Norrix 가이드](https://docs.norrix.net/guides/e2e-testing/#3-write-a-first-test) |
 
 - Android에서 네이티브 `android:id` 와 .NET MAUI `AutomationId` 는
   `<package>:id/<id>` 로 읽힙니다. `getByTestId('greet')` 는 iOS와
@@ -279,7 +279,7 @@ await expect(screen.getByText('Order #42')).toBeVisible();
 Android에서만 동작합니다. iOS 시뮬레이터는 호스트 Mac의 네트워크를
 공유하므로 iOS에서 호출하면 unsupported capability 오류가 납니다.
 `setNetwork('online')` 또는 `setAirplaneMode(false)` 호출은 iOS에서
-안전한 no-op이라 공유 cleanup 훅이 계속 통과합니다.
+아무 일도 하지 않아 공유 정리 훅이 계속 통과합니다.
 
 Android에서 `setNetwork('offline')` 는 Wi-Fi만 끄므로 앱이 셀룰러로
 온라인일 수 있습니다. 앱을 오프라인으로 만들려면
@@ -302,9 +302,9 @@ test('shows the offline banner', { platforms: ['android'] }, async ({ app, devic
 });
 ```
 
-`device.clearKeychain()` 은 시뮬레이터의 keychain을 리셋합니다.
-`app.clearState()` 가 건드리지 않으므로, 저장된 세션 토큰은 다음 실행에서
-사라집니다. iOS 전용입니다.
+`device.clearKeychain()` 은 `app.clearState()` 가 그대로 두는 시뮬레이터
+키체인을 리셋하므로, 저장된 세션 토큰은 다음 실행에서 사라집니다.
+iOS 전용입니다.
 
 `device` 가 다루지 않는 일은 `device.unstable_raw` 에 테스트 세션에
 바인딩된 [agent-device](https://github.com/callstack/agent-device)
@@ -318,7 +318,7 @@ const { nodes } = await client.capture.snapshot({});
 ```
 
 클라이언트 호출은 스텝이 아닙니다. 리포트와 트레이스에서 빠지고, 에이전트
-캐시는 리플레이하지 않으며, 넘긴 시크릿은 마스킹되지 않고, 호출 후
+캐시는 리플레이하지 않으며, 넘긴 시크릿은 가려지지 않고, 호출 후
 화면이 안정될 때까지 기다리지 않습니다.
 
 <Accordion title="글자 크기와 애니메이션">
@@ -463,13 +463,13 @@ test('the sheet slides up', { video: 'off' }, async ({ app, screen }) => {
 
 `app.open()` 후에 시작하세요. `device.closeApp()` 뒤에 시작한 녹화는
 중지 시 디바이스 세션을 끝내므로, 그 뒤에 앱을 다시 여세요.
-[`videoTouches`](/reference/mobile#videotouches) 가 `true` 이면 탭이
-보이며, 디바이스 프로바이더 자체 녹화에서는 예외입니다.
+[`videoTouches`](/reference/mobile#videotouches) 가 `true` 면 탭도
+보입니다(디바이스 프로바이더 자체 녹화는 제외).
 
 ## 여러 디바이스
 
 <Video>
-  <video src="/images/cross-platform.mp4" aria-label="One test suite runs on web, iOS, and Android at the same time." muted loop playsInline controls />
+  <video src="/images/cross-platform.mp4" aria-label="테스트 스위트 하나를 Web, iOS, Android에서 동시에 실행합니다." muted loop playsInline controls />
 
   한 테스트 스위트가 웹, iOS, Android에서 실행됩니다.
 </Video>
@@ -660,7 +660,7 @@ mobile({
 
 - 각 워커는 자체 세션을 임대하고, 서비스는 세션이 돌아가는 동안
   과금합니다. `workers` 는 스위트가 채울 수 있는 만큼만 두세요.
-- 리플레이 캐시는 `app.bundleId` 로 키를 잡으므로, 로컬에서 만든 녹화가
+- 리플레이 캐시는 `app.bundleId` 로 키를 잡으므로, 로컬에서 만든 기록이
   호스팅 디바이스에서도 리플레이됩니다.
 - 임대한 디바이스는 로컬과 같이 테스트 타이밍이 시작되기 전에
   워밍업됩니다.
@@ -723,7 +723,7 @@ export interface DeviceLease {
 agent-device 자체 디바이스 클라우드 런타임에서는 `client` 가
 `leases.allocate` 가 반환한 임대 스코프를 담습니다. `tenant`, `runId`,
 `leaseId`, `leaseBackend`, `leaseProvider` 입니다. 스코프가 없는 명령은
-로컬 디바이스로 떨어집니다. `client` 의 `stateDir` 은 프로바이더가 띄운
+로컬 디바이스로 폴백합니다. `client` 의 `stateDir` 은 프로바이더가 띄운
 데몬을 가리키므로 `daemon` 주소가 필요 없습니다.
 
 **`record`** 는 선택 사항입니다. 시도가 비디오를 녹화하면 워커는
@@ -797,8 +797,8 @@ export function hostedDevices(options: { serviceUrl: string; image: string }): D
 agent-device 자체가 말하는 디바이스 클라우드는 자체 세션 API가 필요
 없습니다. `@e2e-dev/mobile/lease` 의 `agentDeviceLeases()` 는 `env` 의
 자격 증명으로 워커 슬롯마다 agent-device 데몬을 시작하고, `selectors` 로
-임대를 할당하며, 실행이 들고 있는 동안 유지하고, 해제 시 agent-device가
-세션 종료를 확인할 때까지 실패합니다. `@e2e-dev/testmu` 의 `testmu()` 는
+임대를 할당하며, 실행이 들고 있는 동안 유지하고, 해제할 때
+agent-device가 세션 종료를 확인하지 않으면 실패합니다. `@e2e-dev/testmu` 의 `testmu()` 는
 [TestMu AI](/integrations/testmu)에, `@e2e-dev/browserstack` 의
 `browserstack()` 는 [BrowserStack](/integrations/browserstack)에,
 `@e2e-dev/revyl` 의 `revyl()` 은 [Revyl](/integrations/revyl)에 이렇게
@@ -847,7 +847,7 @@ export function cloudDevices(options: { provider: string; device: string; osVers
 | `app.open('/path')` 와 에이전트의 `navigate` 동사 | 앱 URL과 `navigate` 없음. `app.open()` 은 `app.bundleId` 를 새로 실행하고, `device.openLink(url)` 이 그 안으로 링크를 엽니다. [`app.linkBase`](/reference/config#linkbase) 가 있으면 `app.open('/path')` 는 경로를 링크로 엽니다 |
 | `test.setup` 이 세션을 저장하고 `session:` 이 복원 | 없음. 시뮬레이터에는 이식 가능한 세션 스냅샷이 없습니다. 테스트마다 로그인하거나 앱을 시드하세요 |
 | 시크릿 입력 | `type_secret` 과 `screen.getByLabel(...).fill(secret)` 이 선언된 시크릿을 보안 필드에 채웁니다 |
-| `--video` 가 WebM 스크린캐스트를 씀 | `--video` 가 디바이스 화면의 MP4를 쓰거나(`videoTouches: true` 이면 탭이 보임), 디바이스 프로바이더 자체 녹화를 유지합니다 |
+| `--video` 가 WebM 스크린캐스트를 씀 | `--video` 가 디바이스 화면의 MP4를 쓰거나(`videoTouches: true` 면 탭이 보임), 디바이스 프로바이더 자체 녹화를 유지합니다 |
 | 캐시가 페이지 경로에 앵커 | 캐시가 위치 `<bundle id> / <screen title>` 에 앵커합니다. 제목은 iOS에서 내비게이션 바, Android에서 툴바에서 읽습니다 |
 
 ### 알려진 디바이스 제한
@@ -856,7 +856,7 @@ export function cloudDevices(options: { provider: string; device: string; osVers
   `placeholder`, Android의 `content-desc` 만 노출합니다.
   [`getAttribute`](/reference/screen#getattribute)를 보세요.
 - iOS의 React Native 탭(`accessibilityRole="tab"`)은 역할이 `other`
-  입니다. 테스트 ID나 라벨로 쿼리하고 `toBeSelected` 를 어서션하세요.
+  입니다. 테스트 ID나 라벨로 쿼리하고 `toBeSelected` 를 확인하세요.
   체크박스, 라디오, `toBeChecked` 는 두 플랫폼에서 동작합니다.
 - iOS에서 평범한 React Native `View` 는 트리에 자식이 없으므로 그 위의
   `filter({ has })` 와 그로 범위 지정한 쿼리는 아무것도 맞지 않고,
@@ -867,7 +867,7 @@ export function cloudDevices(options: { provider: string; device: string; osVers
   보이며, 탭은 `has no parent-owned touch point` 로 실패합니다. 컨트롤을
   Android 최소 터치 타깃인 48dp 이상으로 만드세요.
 - `display: none` 으로 숨긴 요소는 트리에 없으므로 `toBeAttached` 가
-  실패합니다. `toHaveCount(0)` 또는 `toBeHidden` 을 어서션하세요.
+  실패합니다. `toHaveCount(0)` 또는 `toBeHidden` 을 확인하세요.
 - 소프트 키보드가 중심을 가린 노드는 화면 밖으로 스크롤된 것과 같이
   숨겨집니다. 키보드 키, 제안 바, 독은 보이고, 포커스된 필드도 보입니다.
   자식 하나가 키보드 위에 보이면 컨테이너는 보입니다. 다른 가려진
